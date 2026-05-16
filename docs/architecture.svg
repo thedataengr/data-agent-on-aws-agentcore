@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Data Agent Architecture</title>
+  <desc id="desc">Architecture diagram for a Bedrock AgentCore hosted data analytics agent using LangGraph, Gemini, PostgreSQL, PGVector, S3, and AWS Secrets Manager.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .panel { fill: #ffffff; stroke: #d7dce5; stroke-width: 2; }
+      .runtime { fill: #f3f7ff; stroke: #7aa2f7; stroke-width: 2; }
+      .graph { fill: #f7fff8; stroke: #69b578; stroke-width: 2; }
+      .data { fill: #fff8ee; stroke: #d69b45; stroke-width: 2; }
+      .aws { fill: #f7f1ff; stroke: #9b72cf; stroke-width: 2; }
+      .external { fill: #eef8fb; stroke: #5da9bd; stroke-width: 2; }
+      .route { fill: #fff3f3; stroke: #d66a6a; stroke-width: 2; }
+      .title { font: 700 34px Arial, sans-serif; fill: #172033; }
+      .section { font: 700 22px Arial, sans-serif; fill: #25324a; }
+      .label { font: 700 18px Arial, sans-serif; fill: #1f2a3d; }
+      .body { font: 15px Arial, sans-serif; fill: #344156; }
+      .small { font: 13px Arial, sans-serif; fill: #4a5668; }
+      .arrow { stroke: #435066; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow-soft { stroke: #6a7487; stroke-width: 2; fill: none; marker-end: url(#arrowheadSoft); stroke-dasharray: 7 7; }
+      .divider { stroke: #e5e8ef; stroke-width: 2; }
+      .badge { fill: #172033; }
+      .badge-text { font: 700 12px Arial, sans-serif; fill: #ffffff; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#435066" />
+    </marker>
+    <marker id="arrowheadSoft" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#6a7487" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1000" />
+
+  <text class="title" x="70" y="70">Data Agent Architecture</text>
+  <text class="body" x="70" y="100">Tool-calling data analysis agent built using LangGraph and hosted on AWS Bedrock AgentCore Runtime</text>
+
+  <rect class="panel" x="55" y="135" width="1490" height="790" rx="18" />
+  <line class="divider" x1="55" y1="760" x2="1545" y2="760" />
+
+  <text class="section" x="90" y="180">Clients</text>
+  <text class="section" x="430" y="180">AgentCore Runtime</text>
+  <text class="section" x="1030" y="180">External Services</text>
+
+  <rect class="external" x="90" y="235" width="250" height="105" rx="12" />
+  <text class="label" x="120" y="272">AgentCore CLI</text>
+  <text class="body" x="120" y="300">agentcore invoke</text>
+  <text class="small" x="120" y="323">JSON prompt payload</text>
+
+  <rect class="external" x="90" y="405" width="250" height="105" rx="12" />
+  <text class="label" x="120" y="442">invoke_agent.py</text>
+  <text class="body" x="120" y="470">Chat with Agent</text>
+  <text class="small" x="120" y="493">deployed runtime invoker</text>
+
+  <rect class="runtime" x="410" y="225" width="540" height="360" rx="18" />
+  <text class="label" x="445" y="265">main.py</text>
+  <text class="body" x="445" y="294">BedrockAgentCoreApp</text>
+  <text class="small" x="445" y="318">HTTP protocol, CodeZip runtime</text>
+
+  <rect class="route" x="445" y="355" width="205" height="92" rx="12" />
+  <text class="label" x="470" y="388">invoke(payload)</text>
+  <text class="body" x="470" y="416">prompt + session_id</text>
+
+  <rect class="route" x="725" y="385" width="180" height="62" rx="12" />
+  <text class="label" x="750" y="408">/index_docs</text>
+  <text class="body" x="750" y="436">document indexing</text>
+
+  <rect class="graph" x="445" y="490" width="460" height="68" rx="12" />
+  <text class="label" x="470" y="518">create_agent()</text>
+  <text class="body" x="470" y="544">Config, Database, DBInspector, Vector Store, LangGraph</text>
+
+  <rect class="graph" x="410" y="635" width="540" height="235" rx="18" />
+  <text class="label" x="445" y="675">LangGraph: graphs/dq_agent_graph.py</text>
+
+  <rect class="panel" x="445" y="710" width="205" height="90" rx="12" />
+  <text class="label" x="475" y="743">Agent Node</text>
+  <text class="body" x="475" y="770">Gemini with tools</text>
+
+  <rect class="panel" x="700" y="710" width="205" height="90" rx="12" />
+  <text class="label" x="730" y="743">Tools Node</text>
+  <text class="body" x="730" y="770">LangChain tools</text>
+
+  <path class="arrow" d="M650 755 C670 735, 680 735, 700 755" />
+  <path class="arrow" d="M700 778 C675 805, 670 805, 650 778" />
+
+  <rect class="aws" x="1030" y="225" width="230" height="105" rx="12" />
+  <text class="label" x="1060" y="262">AWS Secrets Manager</text>
+  <text class="body" x="1060" y="292">DB, vector store,</text>
+  <text class="body" x="1060" y="314">Gemini credentials</text>
+
+  <rect class="external" x="1300" y="225" width="185" height="105" rx="12" />
+  <text class="label" x="1330" y="262">Gemini API</text>
+  <text class="body" x="1330" y="292">Chat model</text>
+  <text class="body" x="1330" y="314">Embeddings</text>
+
+  <rect class="data" x="1030" y="415" width="230" height="95" rx="12" />
+  <text class="label" x="1060" y="452">PostgreSQL</text>
+  <text class="body" x="1060" y="482">Business data</text>
+
+  <rect class="data" x="1300" y="415" width="185" height="95" rx="12" />
+  <text class="label" x="1330" y="452">PGVector</text>
+  <text class="body" x="1330" y="482">schema docs</text>
+  
+  <rect class="aws" x="1030" y="575" width="230" height="105" rx="12" />
+  <text class="label" x="1060" y="612">Amazon S3</text>
+  <text class="body" x="1060" y="642">schema docs markdown</text>
+
+  <rect class="panel" x="90" y="795" width="250" height="75" rx="12" />
+  <text class="label" x="120" y="825">agentcore deploy</text>
+  <text class="body" x="120" y="852">Deploys runtime config</text>
+
+  <rect class="panel" x="1030" y="795" width="455" height="75" rx="12" />
+  <text class="label" x="1060" y="825">agentcore/agentcore.json</text>
+  <text class="body" x="1060" y="852">Runtime configurations</text>
+
+  <path class="arrow" d="M340 288 L410 288" />
+  <path class="arrow" d="M340 458 L410 400" />
+  <path class="arrow" d="M548 447 L610 490" />
+  <path class="arrow" d="M802 447 L755 490" />
+  <path class="arrow" d="M680 558 L680 635" />
+  <path class="arrow" d="M950 280 L1030 280" />
+  <path class="arrow" d="M650 735 C900 620, 1120 520, 1300 282" />
+  <path class="arrow" d="M905 755 C970 685, 1025 600, 1085 510" />
+  <path class="arrow" d="M905 778 C1020 730, 1200 610, 1325 510" />
+  <path class="arrow" d="M905 400 C950 550, 990 610, 1030 630" />
+  <path class="arrow" d="M1260 630 C1300 600, 1325 555, 1365 510" />
+  <path class="arrow-soft" d="M340 833 L1030 833" />
+  <path class="arrow-soft" d="M1260 833 C1320 760, 1390 700, 1390 510" />
+
+  <rect class="badge" x="445" y="607" width="93" height="28" rx="14" />
+  <text class="badge-text" x="463" y="626">run_agent</text>
+
+  <rect class="badge" x="700" y="607" width="144" height="28" rx="14" />
+  <text class="badge-text" x="718" y="626">MemorySaver state</text>
+
+</svg>

@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.idea/
+
+# Project specific
+*.csv
+*.log
+*.jsonl
+.codex
